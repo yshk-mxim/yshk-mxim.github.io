@@ -1,5 +1,21 @@
 [
   {
+    "slug": "new-y2k-already-past-midnight",
+    "title": "The New Y2K: It Is Already Past Midnight",
+    "date": "2026-11-30",
+    "venue": "LinkedIn",
+    "source": "https://www.linkedin.com/pulse/new-y2k-already-past-midnight-yakov-shkolnikov-idh0e/",
+    "cover": {
+      "src": "cover.webp",
+      "width": 1280,
+      "height": 719,
+      "alt": ""
+    },
+    "words": 1342,
+    "description": "AI may trigger an explosion in demand for software and systems engineers over the next few years. We may now be entering a much larger software remediation cycle, helped by, and ironically forced by, advances in artificial intelligence. On November 30, Anthropic announced that it is delaying the training of its next frontier model and reassigning engineers to improve security and alignment",
+    "topic": "Work & Economics"
+  },
+  {
     "slug": "you-give-ai-cookie",
     "title": "If You Give AI a Cookie",
     "date": "2026-11-24",

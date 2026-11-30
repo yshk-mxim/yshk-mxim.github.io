@@ -1,0 +1,76 @@
+<p><em>AI may trigger an explosion in demand for software and systems engineers over the next few years</em></p>
+
+<p>Between 1993 and 2000, the world undertook an enormous effort to repair its software infrastructure: fixing a simple design decision, representing years using two digits. Hundreds of billions of dollars were <a href="https://guides.loc.gov/this-month-in-business-history/january/y2k">spent worldwide</a> addressing the problem. This was necessary work to prevent what would otherwise be a <a href="https://www.gao.gov/assets/aimd-00-290.pdf">large-scale failure</a>.</p>
+
+<p>We may now be entering a much larger software remediation cycle, helped by, and ironically forced by, advances in artificial intelligence.</p>
+
+<p><strong>Software ate the world and connected it</strong></p>
+
+<p>In what seems like a blink of an eye, the world went from purely analog to having much of the physical world being mediated by software. From buying groceries to preparing a 10-Q statement, much of our daily life couldn't normally carry on if the software stopped working.</p>
+
+<p>The greater reliance on software and its features drove a much greater complexity of the software ecosystem. Even a simple application now relies on libraries, operating systems, firmware, and hardware. And much of it is connected to networks to allow access by users and to the supporting systems.</p>
+
+<blockquote>Software is now critical infrastructure.</blockquote>
+
+<p>Yet only a tiny portion of it has undergone formal validation against the conditions under which we now need it to operate. We have become dependent on a system whose reliability we cannot establish.</p>
+
+<p><strong>The blessing and the curse of AI in software</strong></p>
+
+<p>AI has been mostly embraced by software engineers. The modern software stack forces developers to work on extremely large and complex projects written in multiple languages and executing across many systems. Despite some initial hesitancy and a bit of ongoing skepticism, the reality is that agentic software will replace a large fraction of the menial and routine work that has never been a pleasant portion of their work.</p>
+
+<p>But the ability of AI to discover and exploit vulnerabilities has not been accompanied by an ability to reliably write secure code. In one <a href="https://arxiv.org/abs/2610.14766">recent benchmark</a>, even the best coding agent produced code that was both functional and secure in only a quarter of tasks when security was not explicitly requested. And much of our legacy software was written for a different threat environment, usage patterns, and assumptins about network access.</p>
+
+<p><strong>The changing economics of cybersecurity</strong></p>
+
+<p>Much of the software was developed with the assumption that security could be treated as an afterthought and that exploiting complex vulnerabilities required scarce human expertise. That assumption is rapidly becoming obsolete.</p>
+
+<p>On November 4, <a href="https://openai.com/index/a-thousand-fewer-paths-to-root/">OpenAI reported</a> reproducing 1,724 vulnerabilities in the Linux kernel, including 948 for which it developed working local privilege escalation exploits, at a cost of approximately $1.2 million.</p>
+
+<p>But with inference costs for a given level of capability <a href="https://arxiv.org/abs/2511.23455">falling by a factor of 5 to 10 per year</a> and leading open-weight models trailing the frontier in cybersecurity capabilities by <a href="https://www.aisi.gov.uk/blog/how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber">only four to seven months</a>, vulnerability discovery and exploitation as a service is already here and will only get cheaper and faster. And automated offensive harnesses are now available online, as are the model weights.</p>
+
+<p>From disgruntled insiders and theft of trade secrets to organized crime and state actors, the economics of targeted attacks have permanently changed. No software is too insignificant to hack when the cost of doing so approaches zero. Organizations need not even be the intended targets to become victims, as vulnerabilities discovered in attacks on other systems become publicly known. AI is also undermining the effectiveness of signature-based malware detection, with <a href="https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools?utm_source=chatgpt.com">documented AI-enabled malware</a> capable of dynamically generating and modifying malicious code. In a software-defined world, every bit is a potential supply chain risk, regardless of provenance.</p>
+
+<blockquote>There is no going back.</blockquote>
+
+<p><strong>Business as usual is becoming unsustainable</strong></p>
+
+<p>The response to the incoming tsunami of vulnerability detections has been a never-ending wave of patches. An attacker needs to find only one weakness. But a defender needs to preserve the system's functionality. An attacker can <a href="https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks">tolerate failed attempts</a>; a defender cannot afford false repairs or breaks in availability or business logic.</p>
+
+<p>The <a href="https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines">shortening of disclosure timelines</a> and increasingly stringent remediation requirements are driving our modern software infrastructure toward a breaking point. CISA now requires federal civilian agencies to <a href="https://www.reuters.com/legal/litigation/us-shortens-cyber-fix-window-three-days-ai-threats-rise-2026-06-10/">address certain vulnerabilities within three days</a>.</p>
+
+<p>Organizations increasingly find themselves forced to choose between deploying untested patches, risking compromise by delaying deployment, or effectively imposing a denial of service on themselves by taking vulnerable systems offline. All while knowing that installing a patch does not establish that the system was not already compromised.</p>
+
+<p>Even the most advanced organizations are finding themselves having to put the brakes on product development to deal with these consequences. On November 30, <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">Anthropic announced</a> that it is delaying the training of its next frontier model and reassigning a substantial number of engineers to improve security and alignment, having already addressed over 18,000 security issues in its relatively modern software infrastructure.</p>
+
+<p><strong>The unfortunate reality</strong></p>
+
+<p>We are long past the point where cybersecurity can be treated as a cost center. We do not design a bridge and subsequently add structural integrity to it.</p>
+
+<blockquote>Software that cannot be trusted to perform its intended function is not inexpensive software. It is unreliable infrastructure.</blockquote>
+
+<p>We have developed rigorous software assurance standards for automotive, aviation and nuclear power. But these standards are frequently misaligned with the needs of general-purpose software, which lacks many of the advantages of controlled configurations, defined operating environments and isolation of critical functions. General-purpose software needs to integrate with other legacy software running on legacy and commodity hardware serving multiple functions. And we need to maintain assurances across this entire, rapidly changing ecosystem throughout its operational lifetime.</p>
+
+<p>But what are we going to verify the software against? Much of our existing software infrastructure lacks sufficiently complete specifications of its intended functionality, let alone its behavior under adverse conditions.</p>
+
+<p>Meanwhile, we are introducing AI agents into these systems, creating a new category of insiders and a software paradigm for which we have yet to develop a mature security model. We are unlikely to ever establish the correctness of every component of a modern software system. This may lead to a software engineering renaissance focused on developing trustworthy systems without expecting every component to be bulletproof.</p>
+
+<p><strong>What happens next?</strong></p>
+
+<p>We were already facing an enormous legacy software problem. A generation of engineers is retiring or being forced out, often taking with them knowledge that was never formally documented. Consider how much effort it takes to migrate thousands of enterprises from one generation of ERP software to another. Now imagine undertaking similar transformations across much of the world's software infrastructure.</p>
+
+<p>And even simplification will require an enormous amount of engineering.</p>
+
+<blockquote>Unlike Y2K, however, we are not dealing with a single design decision, and there is no date by which the remediation will be complete.</blockquote>
+
+<p>We cannot expect every business, or even every large enterprise or government organization, to independently establish the reliability of its entire software stack. Much of this work will need to be done by software and hardware vendors, infrastructure providers and those developing and maintaining the underlying open-source software. We will also need engineering methods that allow us to rely on assurances provided by others when integrating their products into larger systems.</p>
+
+<p><strong>Here are my predictions:</strong></p>
+
+<p>
+
+<ul>
+<li>The use of shared infrastructure, open-source software and <a href="https://www.linkedin.com/pulse/saas-apocalypse-fallacy-why-ai-raises-value-bundle-yakov-shkolnikov-qmppc/">SaaS</a> will increase as the cost of developing, validating and maintaining trustworthy software will need to be distributed across many users.</li>
+<li>There will be an enormous demand for AI itself, even without many of its envisioned new applications.</li>
+<li><a href="https://www.linkedin.com/pulse/ai-displace-human-labor-near-term-make-work-better-yakov-shkolnikov-oy26c/">Demand for engineers</a> will explode as the volume of engineering work required to redesign, simplify and validate software systems may grow much faster than AI can increase engineering productivity. This work will require understanding the fundamentals of computing and of the business.</li></ul></p>
+
+<p>Finally, much of the discussion about the impact of AI on engineering employment assumes that the amount of work to be done remains roughly the same and that the skills needed to do it already exist. There are good reasons to question both assumptions.</p>
