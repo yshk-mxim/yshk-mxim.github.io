@@ -29,7 +29,8 @@
       "width": 1280,
       "height": 744,
       "alt": "Chrome inside the Secure Browser viewer, with a search for “dangerous website” typed into Google"
-    }
+    },
+    "audience": "research"
   },
   {
     "slug": "making-ai-worth-relying",
@@ -110,7 +111,7 @@
     "words": 813,
     "description": "Confining agents to single applications removes most of the value of autonomy but keeps much of the risk. Enterprise-scale agents need a map of permitted business states and transitions, because a later rollback does not undo a forbidden intermediate state, such as a customer notified of a meeting never committed to the calendar",
     "topic": "Agents in Practice",
-    "audience": "research"
+    "audience": "business"
   },
   {
     "slug": "three-questions-i-ask-before-investing-rd",
@@ -127,7 +128,7 @@
     "words": 518,
     "description": "Early in my career, I was skeptical of simple rules for making business decisions. Later, I've come to appreciate how three simple questions can help avoid investing in technologies that may never produce value. But when does investment discipline become a barrier to innovation?",
     "topic": "Work & Economics",
-    "audience": "research"
+    "audience": "business"
   },
   {
     "slug": "beyond-ai-benchmarks",
@@ -486,7 +487,7 @@
       "alt": ""
     },
     "words": 691,
-    "audience": "research"
+    "audience": "business"
   },
   {
     "title": "Agentic Loops: The Gambler's Fallacy at Cloud Scale",
@@ -765,7 +766,7 @@
       "alt": ""
     },
     "words": 547,
-    "audience": "research"
+    "audience": "business"
   },
   {
     "title": "The AI Model Gives You Balanced Analysis. Balance Is Not Always True",
