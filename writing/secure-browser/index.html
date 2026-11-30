@@ -15,17 +15,17 @@
 <meta property="og:description" content="An open-source browser for untrusted websites on macOS. Chrome runs in a disposable Linux VM and Safari receives only a pixel stream. JIT is disabled, WireGuard blocks the host and local network, and launch is blocked if six-hourly security patching fails. Alpha, MIT licensed.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://yakovshkolnikov.com/writing/secure-browser/">
-<meta property="og:image" content="https://yakovshkolnikov.com/assets/og-card.jpg">
+<meta property="og:image" content="https://yakovshkolnikov.com/writing/secure-browser/cover-og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Yakov Shkolnikov: Technology Leadership · Systems Architecture · Security &amp; Applied Research">
-<meta name="twitter:image" content="https://yakovshkolnikov.com/assets/og-card.jpg">
+<meta property="og:image:alt" content="Chrome inside the Secure Browser viewer, with a search for “dangerous website” typed into Google">
+<meta name="twitter:image" content="https://yakovshkolnikov.com/writing/secure-browser/cover-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/source-serif-4-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Secure Browser: Disposable VPN-Locked Chrome for macOS", "datePublished": "2026-11-19", "author": {"@type": "Person", "name": "Yakov Shkolnikov", "url": "https://yakovshkolnikov.com"}, "description": "An open-source browser for untrusted websites on macOS. Chrome runs in a disposable Linux VM and Safari receives only a pixel stream. JIT is disabled, WireGuard blocks the host and local network, and launch is blocked if six-hourly security patching fails. Alpha, MIT licensed", "url": "https://yakovshkolnikov.com/writing/secure-browser/", "isBasedOn": "https://www.linkedin.com/feed/update/urn:li:activity:7529246561860694016/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Secure Browser: Disposable VPN-Locked Chrome for macOS", "datePublished": "2026-11-19", "author": {"@type": "Person", "name": "Yakov Shkolnikov", "url": "https://yakovshkolnikov.com"}, "description": "An open-source browser for untrusted websites on macOS. Chrome runs in a disposable Linux VM and Safari receives only a pixel stream. JIT is disabled, WireGuard blocks the host and local network, and launch is blocked if six-hourly security patching fails. Alpha, MIT licensed", "url": "https://yakovshkolnikov.com/writing/secure-browser/", "isBasedOn": "https://www.linkedin.com/feed/update/urn:li:activity:7529246561860694016/", "image": "https://yakovshkolnikov.com/writing/secure-browser/cover-og.jpg"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,6 +44,7 @@
 <div class="meta"><time datetime="2026-11-19">November 19, 2026</time><span class="sep">·</span>1 min read<span class="sep">·</span>Trust &amp; Safety</div>
 <p class="origin">Originally published on LinkedIn. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7529246561860694016/" class="ext" rel="noopener">Read the original</a></p>
 </header>
+<figure class="cover"><img src="cover.webp" alt="Chrome inside the Secure Browser viewer, with a search for “dangerous website” typed into Google" width="1280" height="744" style="view-transition-name: hero-secure-browser"><figcaption>Chrome inside the Secure Browser viewer, with a search for “dangerous website” typed into Google</figcaption></figure>
 <div class="article-body">
 <p>I’ve created an open-source secure browser instance for macOS for my own use. I thought it might be useful to others as well.</p>
 <p>It uses several levels of isolation. A separate (optional), non-administrator macOS user account keeps it apart from my main account. Apple’s Container framework runs Chrome in a disposable Linux VM, where Chrome and its viewer operate as separate unprivileged users. Safari then receives only a pixel stream rather than loading the website directly.</p>

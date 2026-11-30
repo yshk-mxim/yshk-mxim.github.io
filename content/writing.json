@@ -23,7 +23,13 @@
     "source": "https://www.linkedin.com/feed/update/urn:li:activity:7529246561860694016/",
     "words": 155,
     "description": "An open-source browser for untrusted websites on macOS. Chrome runs in a disposable Linux VM and Safari receives only a pixel stream. JIT is disabled, WireGuard blocks the host and local network, and launch is blocked if six-hourly security patching fails. Alpha, MIT licensed",
-    "topic": "Trust & Safety"
+    "topic": "Trust & Safety",
+    "cover": {
+      "src": "cover.webp",
+      "width": 1280,
+      "height": 744,
+      "alt": "Chrome inside the Secure Browser viewer, with a search for “dangerous website” typed into Google"
+    }
   },
   {
     "slug": "making-ai-worth-relying",
