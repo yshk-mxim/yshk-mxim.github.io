@@ -5,8 +5,9 @@
       "items": [
         {
           "title": "Secure Browser: Disposable VPN-Locked Chrome for Untrusted Websites",
-          "text": "Disposable, VPN-locked Chrome for exploring untrusted websites on a Mac. Each session runs in a throwaway Apple Container VM and reaches Safari as pixels only, so a hostile page never touches the host. WireGuard kill switch, JIT disabled, enterprise policies, and self-updating rebuilds. Alpha. MIT-licensed.",
-          "url": "https://github.com/yshk-mxim/secure-browser"
+          "text": "Disposable, VPN-locked Chrome for exploring untrusted websites on a Mac. Each session runs in a throwaway Apple Container VM, with Chrome and its viewer as separate unprivileged users, and reaches Safari as pixels only, so a hostile page never touches the host. Optional non-admin macOS account, JIT disabled, restrictive policies, WireGuard kill switch that blocks the host and local network, and a research mode that disables downloads, clipboard, sign-in, and autofill. Chrome and Debian update checks run every six hours, and launch is blocked if patching fails. Alpha. MIT-licensed.",
+          "url": "https://github.com/yshk-mxim/secure-browser",
+          "writing": "secure-browser"
         },
         {
           "title": "LLM Trust: Composable Trust for Language Models",

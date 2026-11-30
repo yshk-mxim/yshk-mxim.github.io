@@ -1,0 +1,7 @@
+<p>I’ve created an open-source secure browser instance for macOS for my own use. I thought it might be useful to others as well.</p>
+
+<p>It uses several levels of isolation. A separate (optional), non-administrator macOS user account keeps it apart from my main account. Apple’s Container framework runs Chrome in a disposable Linux VM, where Chrome and its viewer operate as separate unprivileged users. Safari then receives only a pixel stream rather than loading the website directly.</p>
+
+<p>JavaScript JIT is disabled, with restrictive browser policies. WireGuard provides VPN connectivity and blocks access to the host and local network. An optional research mode disables downloads, clipboard sharing, sign-in, autofill, and other capabilities. Automatic Chrome and Debian security update checks run every six hours, with launch blocked if required patching fails. The VM and session data are destroyed after use.</p>
+
+<p>The project is still alpha. Feedback and adversarial security reviews are welcome. Open source, MIT licensed. <a href="https://github.com/yshk-mxim/secure-browser">GitHub: secure-browser</a></p>

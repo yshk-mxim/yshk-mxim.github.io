@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If You Give AI a Cookie · Yakov Shkolnikov</title>
+<meta name="description" content="Your AI architecture may be the reason your AI spend isn’t delivering the expected returns. The biggest opportunities are in designing systems that run parallel to current workflows and replace components of existing processes rather than adding to them.">
+<meta name="author" content="Yakov Shkolnikov">
+<link rel="canonical" href="https://yakovshkolnikov.com/writing/you-give-ai-cookie/">
+<link rel="alternate" type="application/rss+xml" title="Yakov Shkolnikov: Writing" href="/feed.xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#7f1d1d">
+<meta property="og:site_name" content="Yakov Shkolnikov">
+<meta property="og:title" content="If You Give AI a Cookie">
+<meta property="og:description" content="Your AI architecture may be the reason your AI spend isn’t delivering the expected returns. The biggest opportunities are in designing systems that run parallel to current workflows and replace components of existing processes rather than adding to them.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yakovshkolnikov.com/writing/you-give-ai-cookie/">
+<meta property="og:image" content="https://yakovshkolnikov.com/writing/you-give-ai-cookie/cover-og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="If You Give AI a Cookie">
+<meta name="twitter:image" content="https://yakovshkolnikov.com/writing/you-give-ai-cookie/cover-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/source-serif-4-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "If You Give AI a Cookie", "datePublished": "2026-11-24", "author": {"@type": "Person", "name": "Yakov Shkolnikov", "url": "https://yakovshkolnikov.com"}, "description": "Your AI architecture may be the reason your AI spend isn’t delivering the expected returns. The biggest opportunities are in designing systems that run parallel to current workflows and replace components of existing processes rather than adding to them", "url": "https://yakovshkolnikov.com/writing/you-give-ai-cookie/", "isBasedOn": "https://www.linkedin.com/pulse/you-give-ai-cookie-yakov-shkolnikov-n5pcc/", "image": "https://yakovshkolnikov.com/writing/you-give-ai-cookie/cover-og.jpg"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="site-name" href="/">Yakov Shkolnikov</a>
+<div class="header-right">
+<nav class="site-nav" aria-label="Main"><a href="/">Home</a><a href="/research/">Research</a><a href="/writing/" aria-current="page">Writing</a><a href="/projects/">Projects</a><a href="/lab/">Lab</a><a href="/about/">About</a></nav>
+<button class="theme-toggle" type="button" hidden aria-label="Switch colour theme"></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<header class="article-head">
+<a class="crumb" href="/writing/">&larr; Writing</a>
+<h1>If You Give AI a Cookie</h1>
+<div class="meta"><time datetime="2026-11-24">November 24, 2026</time><span class="sep">·</span>3 min read<span class="sep">·</span>Agents in Practice</div>
+<p class="origin">Originally published on LinkedIn. <a href="https://www.linkedin.com/pulse/you-give-ai-cookie-yakov-shkolnikov-n5pcc/" class="ext" rel="noopener">Read the original</a></p>
+</header>
+<figure class="cover"><img src="cover.webp" alt="" width="1280" height="719" style="view-transition-name: hero-you-give-ai-cookie"></figure>
+<div class="article-body">
+<p><strong>Your AI architecture may be the reason your AI spend isn’t delivering the expected returns.</strong></p>
+<h2>The Complexity Ladder</h2>
+<p>As AI took off, a distinct pattern has appeared. The tasks and goals for most work have remained focused on chasing what human-based processes were already doing. And as AI was added to already nondeterministic human execution, its nondeterminism was often confused with unreliability, particularly when measured against benchmarks focused on exact answers. The response was to add more layers of control, and the complexity of systems started to grow. The outcome is that in modern AI architecture, you have to squint to even find where the model is.</p>
+<p>I previously described this in <a href="/writing/agenthouses-and-agentic-donuts/">Of AgentHouses and Agentic Donuts</a>: infrastructure piled on top of infrastructure, and a loop where more agents require more context, security, reliability, and cost controls, which in turn require more agents to manage the complexity, to a point where the focus is now on AI rather than the original business use case.</p>
+<p>In this “if you give a mouse a cookie” style architecture, highly complex current IT systems are connected with no less complex but less battle-tested AI solutions combined with humans in (or on) the loop to return an answer.</p>
+<p>This solution is quite complex and fragile, and too often produces narrow gains rather than meaningful improvements to the underlying process.</p>
+<p>The reason is structural. This highly serial architecture compounds errors and delays along the execution path. And it asks AI to achieve the unenviable goal of superseding processes already optimized for pre-AI workflows.</p>
+<h2>How Software Escaped the Trap</h2>
+<p>A natural question to ask is why software development has benefited so much more from AI. The software industry has long used a parallel architecture. Verification and validation, compilers, and other tools are intended to work alongside humans. Most software developers have long moved away from writing machine code. Even compiler engineers use bootstrapping and verification toolchains. Software benefited the most from AI because there was a large infrastructure to work in parallel with humans, aided by verification that could be used to optimize AI for that operation.</p>
+<p>That doesn’t mean that software isn’t subject to failures and complexity. But it is much further along on the productive gains from the AI frontier compared to most other applications.</p>
+<h2>Lessons Learned and Opportunity</h2>
+<figure><img alt="" height="1000" loading="lazy" src="fig-1.webp" width="1333"/></figure>
+<p>So what to learn from this? The biggest opportunities in AI are to design systems that are parallel to current workflows and solve problems in a way that replaces components of current processes rather than adding to them.</p>
+<p>This doesn't mean removing people from the process or eliminating RAG, orchestration, or controls. Each has a role when it solves specific problems and reduces the complexity of the overall system, rather than simply adding more layers to existing processes.</p>
+<p>Several organizations have embraced this approach. ECMWF runs AI forecasts in parallel with traditional ones, achieving better accuracy on many measures at a fraction of the computing cost. AlphaFold predicts protein structures, helping researchers prioritize experimental structure determination and focus more on testing and validation.</p>
+<p>In my own work, I have helped develop AI-based ground-penetrating radar systems that detected improvised explosives and allowed troops to focus on their mission. And in a more traditional application, I helped develop a large AI-based forecast automation that freed up time for analysts to focus on higher-risk parts rather than reviewing demand for every part in the portfolio.</p>
+<p>More recently, generative AI has helped me tackle a scope of work that would typically require a much larger organization. It has allowed me to develop product specifications, write code, incorporate feedback, generate marketing material for business partners, and even plan financials and timelines for my research and development.</p>
+<p>Companies looking for return on investment from AI should look at their architecture spider webs and see if they are adding links in serial execution or allowing for complexity reduction through parallel workflows to traditional processes.</p>
+<hr/>
+<p>This is where my work at Soundness focuses: governed agents operating in parallel with existing workflows, replacing unnecessary steps and enabling work that wasn't practical before.</p>
+<p><strong>Full archive:</strong> All my articles, including those published outside this newsletter, are available at <a href="https://yakovshkolnikov.com/">yakovshkolnikov.com</a>.</p>
+</div>
+<footer class="article-foot">
+<p class="meta">This copy is archived from <a href="https://www.linkedin.com/pulse/you-give-ai-cookie-yakov-shkolnikov-n5pcc/" class="ext" rel="noopener">LinkedIn</a>, where the original remains the published version.</p>
+<nav class="pager" aria-label="More writing"><a href="/writing/secure-browser/"><small>Previous</small>Secure Browser: Disposable VPN-Locked Chrome for macOS</a><span></span></nav>
+</footer>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>&copy; 2026 Yakov Shkolnikov<span class="sep">·</span>Updated November 30, 2026</span>
+<nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/yakov-shkolnikov/" rel="noopener">LinkedIn</a><a href="https://www.linkedin.com/newsletters/beyond-ai-s-jagged-frontier-7525955150436466690/" rel="noopener">LinkedIn Newsletter</a><a href="https://github.com/yshk-mxim" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=zTtAbu4AAAAJ&amp;hl=en" rel="noopener">Google Scholar</a><a href="https://theincompleteguidetoai.substack.com" rel="noopener">Substack</a><a href="/employment_july_2026.html">Employment Calculator</a><a href="/feed.xml">RSS</a></nav>
+</div></footer>
+<script>
+(function(){
+  var b=document.querySelector('.theme-toggle'), root=document.documentElement;
+  var sys=window.matchMedia('(prefers-color-scheme: dark)');
+  function cur(){return root.dataset.theme||(sys.matches?'dark':'light');}
+  function label(){
+    var next=cur()==='dark'?'Light':'Dark';
+    b.innerHTML=(next==='Dark'
+      ?'<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M6 1a7 7 0 1 0 9 9A6 6 0 0 1 6 1z"/></svg>'
+      :'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 .8v2M8 13.2v2M.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M2.9 13.1l1.4-1.4M11.7 4.3l1.4-1.4"/></g></svg>')+next;
+    b.setAttribute('aria-label','Switch to '+next.toLowerCase()+' theme');
+  }
+  b.hidden=false; label();
+  b.addEventListener('click',function(){
+    var t=cur()==='dark'?'light':'dark'; root.dataset.theme=t;
+    try{localStorage.setItem('theme',t);}catch(e){}
+    label();
+  });
+  sys.addEventListener('change',label);
+})();
+</script>
+</body>
+</html>

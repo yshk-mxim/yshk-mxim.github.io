@@ -1,0 +1,41 @@
+<p><strong>Your AI architecture may be the reason your AI spend isn’t delivering the expected returns.</strong></p>
+
+<h3>The Complexity Ladder</h3>
+
+<p>As AI took off, a distinct pattern has appeared. The tasks and goals for most work have remained focused on chasing what human-based processes were already doing. And as AI was added to already nondeterministic human execution, its nondeterminism was often confused with unreliability, particularly when measured against benchmarks focused on exact answers. The response was to add more layers of control, and the complexity of systems started to grow. The outcome is that in modern AI architecture, you have to squint to even find where the model is.</p>
+
+<p>I previously described this in <a href="https://www.linkedin.com/pulse/agenthouses-agentic-donuts-yakov-shkolnikov-ujjrc/">Of AgentHouses and Agentic Donuts</a>: infrastructure piled on top of infrastructure, and a loop where more agents require more context, security, reliability, and cost controls, which in turn require more agents to manage the complexity, to a point where the focus is now on AI rather than the original business use case.</p>
+
+<p>In this “if you give a mouse a cookie” style architecture, highly complex current IT systems are connected with no less complex but less battle-tested AI solutions combined with humans in (or on) the loop to return an answer.</p>
+
+<p>This solution is quite complex and fragile, and too often produces narrow gains rather than meaningful improvements to the underlying process.</p>
+
+<p>The reason is structural. This highly serial architecture compounds errors and delays along the execution path. And it asks AI to achieve the unenviable goal of superseding processes already optimized for pre-AI workflows.</p>
+
+<h3>How Software Escaped the Trap</h3>
+
+<p>A natural question to ask is why software development has benefited so much more from AI. The software industry has long used a parallel architecture. Verification and validation, compilers, and other tools are intended to work alongside humans. Most software developers have long moved away from writing machine code. Even compiler engineers use bootstrapping and verification toolchains. Software benefited the most from AI because there was a large infrastructure to work in parallel with humans, aided by verification that could be used to optimize AI for that operation.</p>
+
+<p>That doesn’t mean that software isn’t subject to failures and complexity. But it is much further along on the productive gains from the AI frontier compared to most other applications.</p>
+
+<h3>Lessons Learned and Opportunity</h3>
+
+<figure><img alt="" height="1000" loading="lazy" src="fig-1.webp" width="1333"/></figure>
+
+<p>So what to learn from this? The biggest opportunities in AI are to design systems that are parallel to current workflows and solve problems in a way that replaces components of current processes rather than adding to them.</p>
+
+<p>This doesn't mean removing people from the process or eliminating RAG, orchestration, or controls. Each has a role when it solves specific problems and reduces the complexity of the overall system, rather than simply adding more layers to existing processes.</p>
+
+<p>Several organizations have embraced this approach. ECMWF runs AI forecasts in parallel with traditional ones, achieving better accuracy on many measures at a fraction of the computing cost. AlphaFold predicts protein structures, helping researchers prioritize experimental structure determination and focus more on testing and validation.</p>
+
+<p>In my own work, I have helped develop AI-based ground-penetrating radar systems that detected improvised explosives and allowed troops to focus on their mission. And in a more traditional application, I helped develop a large AI-based forecast automation that freed up time for analysts to focus on higher-risk parts rather than reviewing demand for every part in the portfolio.</p>
+
+<p>More recently, generative AI has helped me tackle a scope of work that would typically require a much larger organization. It has allowed me to develop product specifications, write code, incorporate feedback, generate marketing material for business partners, and even plan financials and timelines for my research and development.</p>
+
+<p>Companies looking for return on investment from AI should look at their architecture spider webs and see if they are adding links in serial execution or allowing for complexity reduction through parallel workflows to traditional processes.</p>
+
+<hr/>
+
+<p>This is where my work at Soundness focuses: governed agents operating in parallel with existing workflows, replacing unnecessary steps and enabling work that wasn't practical before.</p>
+
+<p><strong>Full archive:</strong> All my articles, including those published outside this newsletter, are available at <a href="https://yakovshkolnikov.com/">yakovshkolnikov.com</a>.</p>

@@ -1,5 +1,31 @@
 [
   {
+    "slug": "you-give-ai-cookie",
+    "title": "If You Give AI a Cookie",
+    "date": "2026-11-24",
+    "venue": "LinkedIn",
+    "source": "https://www.linkedin.com/pulse/you-give-ai-cookie-yakov-shkolnikov-n5pcc/",
+    "cover": {
+      "src": "cover.webp",
+      "width": 1280,
+      "height": 719,
+      "alt": ""
+    },
+    "words": 694,
+    "description": "Your AI architecture may be the reason your AI spend isn’t delivering the expected returns. The biggest opportunities are in designing systems that run parallel to current workflows and replace components of existing processes rather than adding to them",
+    "topic": "Agents in Practice"
+  },
+  {
+    "slug": "secure-browser",
+    "title": "Secure Browser: Disposable VPN-Locked Chrome for macOS",
+    "date": "2026-11-19",
+    "venue": "LinkedIn post",
+    "source": "https://www.linkedin.com/feed/update/urn:li:activity:7529246561860694016/",
+    "words": 155,
+    "description": "An open-source browser for untrusted websites on macOS. Chrome runs in a disposable Linux VM and Safari receives only a pixel stream. JIT is disabled, WireGuard blocks the host and local network, and launch is blocked if six-hourly security patching fails. Alpha, MIT licensed",
+    "topic": "Trust & Safety"
+  },
+  {
     "slug": "making-ai-worth-relying",
     "title": "Making AI Worth Relying On",
     "date": "2026-11-17",
