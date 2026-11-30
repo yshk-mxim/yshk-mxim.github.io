@@ -493,14 +493,11 @@ def build_research():
 
 
 def build_writing_index():
-    used = [t for t in TOPICS if any(w.get("topic") == t for w in writing)]
     sep = '<span class="sep">·</span>'
     buttons = ('<div>For: ' + sep.join(
         [f'<button type="button" aria-pressed="true" data-audience="">Everyone</button>'] +
         [f'<button type="button" aria-pressed="false" data-audience="{a}">{e(l)}</button>' for a, l in AUDIENCES])
-        + '</div><div>Topic: ' + sep.join(
-        [f'<button type="button" aria-pressed="true" data-topic="">All</button>'] +
-        [f'<button type="button" aria-pressed="false" data-topic="{e(t)}">{e(t)}</button>' for t in used]) + '</div>')
+        + '</div>')
     years, blocks = [], []
     for w in writing:
         y = w["date"][:4]
@@ -523,14 +520,13 @@ def build_writing_index():
     script = """<script>
 (function(){
   var bar=document.querySelector('.filters'); bar.hidden=false;
-  var items=document.querySelectorAll('li[data-topic]'), st={audience:'', topic:''};
+  var items=document.querySelectorAll('li[data-topic]'), st={audience:''};
   function apply(){
     bar.querySelectorAll('button').forEach(function(b){
-      var k=b.dataset.audience!==undefined?'audience':'topic';
-      b.setAttribute('aria-pressed', b.dataset[k]===st[k]?'true':'false');
+      b.setAttribute('aria-pressed', b.dataset.audience===st.audience?'true':'false');
     });
     items.forEach(function(li){
-      li.hidden = (st.audience && li.dataset.audience!==st.audience) || (st.topic && li.dataset.topic!==st.topic);
+      li.hidden = st.audience && li.dataset.audience!==st.audience;
     });
     document.querySelectorAll('.year').forEach(function(h){
       var ul=h.nextElementSibling; h.hidden = ul.hidden = !ul.querySelector('li:not([hidden])');
@@ -538,12 +534,11 @@ def build_writing_index():
   }
   bar.addEventListener('click',function(ev){
     var b=ev.target.closest('button'); if(!b) return;
-    if(b.dataset.audience!==undefined) st.audience=b.dataset.audience; else st.topic=b.dataset.topic;
-    apply(); var h=st.topic||st.audience;
-    history.replaceState(null,'',h?'#'+encodeURIComponent(h):location.pathname);
+    st.audience=b.dataset.audience; apply();
+    history.replaceState(null,'',st.audience?'#'+encodeURIComponent(st.audience):location.pathname);
   });
   var h=decodeURIComponent(location.hash.slice(1));
-  if(h){ if(bar.querySelector('[data-audience="'+h+'"]')) st.audience=h; else st.topic=h; apply(); }
+  if(h && bar.querySelector('[data-audience="'+h+'"]')){ st.audience=h; apply(); }
 })();
 </script>"""
     page("/writing/", "Writing", body, active="Writing", scripts=script,
