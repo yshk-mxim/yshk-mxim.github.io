@@ -1,5 +1,37 @@
 [
   {
+    "slug": "moving-ai-out-its-infancy",
+    "title": "Moving AI Out of Its Infancy",
+    "date": "2026-12-08",
+    "venue": "LinkedIn",
+    "source": "https://www.linkedin.com/pulse/moving-ai-out-its-infancy-yakov-shkolnikov-ffcdc/",
+    "cover": {
+      "src": "cover.webp",
+      "width": 1280,
+      "height": 719,
+      "alt": ""
+    },
+    "words": 803,
+    "description": "When people ask me how far along we are in the AI revolution, I generally say that we are still in its infancy. And most of the opportunity is still ahead of us. Much of the work and benchmarking targets the substitution of low-stakes tasks. With this incremental approach, we risk incurring much of the social cost of a technological revolution without realizing its broader economic benefits",
+    "topic": "Work & Economics"
+  },
+  {
+    "slug": "computation-storage-integrity-ai-infrastructure",
+    "title": "Computation and Storage Integrity in AI Infrastructure",
+    "date": "2026-12-03",
+    "venue": "LinkedIn",
+    "source": "https://www.linkedin.com/pulse/computation-storage-integrity-ai-infrastructure-yakov-shkolnikov-3euwe/",
+    "cover": {
+      "src": "cover.webp",
+      "width": 1280,
+      "height": 719,
+      "alt": ""
+    },
+    "words": 727,
+    "description": "As AI systems are deployed in government, healthcare, and financial services, the integrity of inference becomes an increasingly important requirement. If an error occurs during the computation of a KV-cache entry, the corrupted entry can still have a perfectly valid integrity checksum and affect thousands of subsequent inference requests. The resulting incorrect answers may be indistinguishable from ordinary model errors",
+    "topic": "Research Notes"
+  },
+  {
     "slug": "new-y2k-already-past-midnight",
     "title": "The New Y2K: It Is Already Past Midnight",
     "date": "2026-11-30",

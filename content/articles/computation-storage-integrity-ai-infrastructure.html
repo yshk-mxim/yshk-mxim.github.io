@@ -1,0 +1,53 @@
+<p><strong><em>The Invisible KV-Cache Trap</em></strong></p>
+
+<p>As AI systems are deployed in government, healthcare, and financial services, the integrity of inference becomes an increasingly important requirement.</p>
+
+<p>Much of the research and development so far has focused on the behavior of models and their integration with data sources and other systems. The increasing scale of models and inference infrastructure requires a similar focus on the integrity of the intermediate results of model inference. Hardware and software errors at this level can compromise both the correctness of computations and the confidentiality of the information being processed.</p>
+
+<h3>The KV-cache ecosystem</h3>
+
+<p>To greatly reduce the computational cost and latency of inference, AI models use key-value (KV) caches to store representations of the already processed context of an agent or chatbot session.</p>
+
+<p>This comes at the cost of significantly increased memory requirements. At context lengths of a million tokens, a KV cache can occupy several hundred gigabytes, depending on the model architecture and numerical precision. This creates a substantial burden of storing and moving the cache across servers and storage systems, particularly as inference platforms increasingly share cached prefixes across sessions.</p>
+
+<p>One example of a solution is <a href="https://developer.nvidia.com/blog/introducing-nvidia-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/">NVIDIA’s BlueField-4</a>, which takes advantage of the ability to reconstruct KV caches to reduce replication overhead while incorporating hardware-accelerated integrity checks.</p>
+
+<p>While this is a move in the right direction, it doesn’t yet address a pernicious failure mode. When corruption or incorrect cache retrieval occurs outside the scope of the integrity checks, compromised or stale cache entries can be repeatedly reused without detection or reconstruction.</p>
+
+<h3>Security and integrity of shared caches</h3>
+
+<p>This failure mode has already been observed in practice. In October 2026, <a href="https://blog.cloudflare.com/kv-cache-exposure-remediation/">Cloudflare disclosed</a> that a configuration mismatch combined with a KV-cache management software defect caused more than 150 responses from its AI service to contain data from unrelated sessions.</p>
+
+<p>KV-cache safety issues are not limited to this deployment. Major, well-maintained open-source inference frameworks were also found to contain numerous KV-cache <a href="https://arxiv.org/abs/2611.06138">safety bugs</a>.</p>
+
+<p>The risk is not limited to software. Studies from <a href="https://arxiv.org/abs/2407.21783">Meta</a> and <a href="https://www.usenix.org/conference/osdi26/presentation/lei">ByteDance and Tsinghua University</a> suggest that GPU training clusters numbering hundreds of thousands of accelerators can experience several instances of silent data corruption per day. If such an error occurs during the computation of a KV-cache entry, the corrupted entry can still have a perfectly valid integrity checksum and affect thousands of subsequent inference requests. The resulting incorrect answers may be <a href="https://arxiv.org/abs/2611.22243">indistinguishable from ordinary model errors</a>.</p>
+
+<p>For both software- and hardware-driven failures, corruption can propagate into newly generated KV-cache entries. By the time it is discovered, much of the subsequently generated cache may need to be reconstructed. If the failure remains undetected, an application processing intelligence assessments, medical records, or proprietary engineering data may correctly enforce access restrictions and information-handling policies while a defect in the underlying inference infrastructure compromises the integrity or confidentiality of the information being processed.</p>
+
+<p>In agentic systems, these failures can propagate to decisions, persistent outputs, and real-world actions, making recovery expensive or even impossible if irreversible damage has already occurred.</p>
+
+<h3>Protecting computational state</h3>
+
+<p>The need to protect computational state isn’t new. The scale and extensive reuse of KV caches make this problem increasingly important. Applying traditional integrity protection principles to cached computation requires addressing three classes of failures:</p>
+
+<figure><img alt="" height="597" loading="lazy" src="fig-1.webp" width="1600"/></figure>
+
+<h3>The cost of integrity verification</h3>
+
+<p>The overhead of some of these controls can be relatively small. In the example below, using an eight-byte checksum for every 64 KiB of cached data increases storage requirements by approximately 0.01%.</p>
+
+<figure><img alt="" height="326" loading="lazy" src="fig-2.webp" width="1216"/></figure>
+
+<p>Separate verification scan competes with inference for memory bandwidth. Incorporating integrity checks into existing computation and data transfer operations can substantially reduce this overhead.</p>
+
+<h3>An architectural requirement</h3>
+
+<p>Many parts of the solution already exist in commercial hardware and inference frameworks. Recent developments in <a href="https://www.anthropic.com/research/provable-inference">computational verification</a>, <a href="https://haoailab.com/blogs/verifiable-llm-infra/">formally verified inference infrastructure</a>, <a href="https://blogs.oracle.com/cloud-infrastructure/sovereign-ai-inference-chain-of-custody">sovereign AI infrastructure</a>, and <a href="https://datatracker.ietf.org/doc/draft-das-inference-state-transfer-manifest/">KV-cache interoperability protocols</a> address different aspects of the problem.</p>
+
+<p>I have yet to see a publicly demonstrated implementation that addresses all three integrity requirements across computing, networking, and storage systems at a cost that makes continuous verification practical.</p>
+
+<p>For critical AI workloads, establishing common and verifiable integrity guarantees for KV caches should become an area of joint research and development across the AI infrastructure ecosystem.</p>
+
+<hr/>
+
+<p>For more of my writing, follow me on LinkedIn and subscribe to my newsletter <em>Beyond AI’s Jagged Frontier</em>, or visit the archive of previous posts on <a href="http://yakovshkolnikov.com">yakovshkolnikov.com</a></p>

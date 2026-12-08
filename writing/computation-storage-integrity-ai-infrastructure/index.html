@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computation and Storage Integrity in AI Infrastructure · Yakov Shkolnikov</title>
+<meta name="description" content="As AI systems are deployed in government, healthcare, and financial services, the integrity of inference becomes an increasingly important requirement. If an error occurs during the computation of a KV-cache entry, the corrupted entry can still have a perfectly valid integrity checksum and affect thousands of subsequent inference requests. The resulting incorrect answers may be indistinguishable from ordinary model errors.">
+<meta name="author" content="Yakov Shkolnikov">
+<link rel="canonical" href="https://yakovshkolnikov.com/writing/computation-storage-integrity-ai-infrastructure/">
+<link rel="alternate" type="application/rss+xml" title="Yakov Shkolnikov: Writing" href="/feed.xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#7f1d1d">
+<meta property="og:site_name" content="Yakov Shkolnikov">
+<meta property="og:title" content="Computation and Storage Integrity in AI Infrastructure">
+<meta property="og:description" content="As AI systems are deployed in government, healthcare, and financial services, the integrity of inference becomes an increasingly important requirement. If an error occurs during the computation of a KV-cache entry, the corrupted entry can still have a perfectly valid integrity checksum and affect thousands of subsequent inference requests. The resulting incorrect answers may be indistinguishable from ordinary model errors.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yakovshkolnikov.com/writing/computation-storage-integrity-ai-infrastructure/">
+<meta property="og:image" content="https://yakovshkolnikov.com/writing/computation-storage-integrity-ai-infrastructure/cover-og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Computation and Storage Integrity in AI Infrastructure">
+<meta name="twitter:image" content="https://yakovshkolnikov.com/writing/computation-storage-integrity-ai-infrastructure/cover-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/source-serif-4-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Computation and Storage Integrity in AI Infrastructure", "datePublished": "2026-12-03", "author": {"@type": "Person", "name": "Yakov Shkolnikov", "url": "https://yakovshkolnikov.com"}, "description": "As AI systems are deployed in government, healthcare, and financial services, the integrity of inference becomes an increasingly important requirement. If an error occurs during the computation of a KV-cache entry, the corrupted entry can still have a perfectly valid integrity checksum and affect thousands of subsequent inference requests. The resulting incorrect answers may be indistinguishable from ordinary model errors", "url": "https://yakovshkolnikov.com/writing/computation-storage-integrity-ai-infrastructure/", "isBasedOn": "https://www.linkedin.com/pulse/computation-storage-integrity-ai-infrastructure-yakov-shkolnikov-3euwe/", "image": "https://yakovshkolnikov.com/writing/computation-storage-integrity-ai-infrastructure/cover-og.jpg"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="site-name" href="/">Yakov Shkolnikov</a>
+<div class="header-right">
+<nav class="site-nav" aria-label="Main"><a href="/">Home</a><a href="/research/">Research</a><a href="/writing/" aria-current="page">Writing</a><a href="/projects/">Projects</a><a href="/lab/">Lab</a><a href="/about/">About</a></nav>
+<button class="theme-toggle" type="button" hidden aria-label="Switch colour theme"></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<header class="article-head">
+<a class="crumb" href="/writing/">&larr; Writing</a>
+<h1>Computation and Storage Integrity in AI Infrastructure</h1>
+<div class="meta"><time datetime="2026-12-03">December 3, 2026</time><span class="sep">·</span>3 min read<span class="sep">·</span>Research Notes</div>
+<p class="origin">Originally published on LinkedIn. <a href="https://www.linkedin.com/pulse/computation-storage-integrity-ai-infrastructure-yakov-shkolnikov-3euwe/" class="ext" rel="noopener">Read the original</a></p>
+</header>
+<figure class="cover"><img src="cover.webp" alt="" width="1280" height="719" style="view-transition-name: hero-computation-storage-integrity-ai-infrastructure"></figure>
+<div class="article-body">
+<p><strong><em>The Invisible KV-Cache Trap</em></strong></p>
+<p>As AI systems are deployed in government, healthcare, and financial services, the integrity of inference becomes an increasingly important requirement.</p>
+<p>Much of the research and development so far has focused on the behavior of models and their integration with data sources and other systems. The increasing scale of models and inference infrastructure requires a similar focus on the integrity of the intermediate results of model inference. Hardware and software errors at this level can compromise both the correctness of computations and the confidentiality of the information being processed.</p>
+<h2>The KV-cache ecosystem</h2>
+<p>To greatly reduce the computational cost and latency of inference, AI models use key-value (KV) caches to store representations of the already processed context of an agent or chatbot session.</p>
+<p>This comes at the cost of significantly increased memory requirements. At context lengths of a million tokens, a KV cache can occupy several hundred gigabytes, depending on the model architecture and numerical precision. This creates a substantial burden of storing and moving the cache across servers and storage systems, particularly as inference platforms increasingly share cached prefixes across sessions.</p>
+<p>One example of a solution is <a href="https://developer.nvidia.com/blog/introducing-nvidia-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/">NVIDIA’s BlueField-4</a>, which takes advantage of the ability to reconstruct KV caches to reduce replication overhead while incorporating hardware-accelerated integrity checks.</p>
+<p>While this is a move in the right direction, it doesn’t yet address a pernicious failure mode. When corruption or incorrect cache retrieval occurs outside the scope of the integrity checks, compromised or stale cache entries can be repeatedly reused without detection or reconstruction.</p>
+<h2>Security and integrity of shared caches</h2>
+<p>This failure mode has already been observed in practice. In October 2026, <a href="https://blog.cloudflare.com/kv-cache-exposure-remediation/">Cloudflare disclosed</a> that a configuration mismatch combined with a KV-cache management software defect caused more than 150 responses from its AI service to contain data from unrelated sessions.</p>
+<p>KV-cache safety issues are not limited to this deployment. Major, well-maintained open-source inference frameworks were also found to contain numerous KV-cache <a href="https://arxiv.org/abs/2611.06138">safety bugs</a>.</p>
+<p>The risk is not limited to software. Studies from <a href="https://arxiv.org/abs/2407.21783">Meta</a> and <a href="https://www.usenix.org/conference/osdi26/presentation/lei">ByteDance and Tsinghua University</a> suggest that GPU training clusters numbering hundreds of thousands of accelerators can experience several instances of silent data corruption per day. If such an error occurs during the computation of a KV-cache entry, the corrupted entry can still have a perfectly valid integrity checksum and affect thousands of subsequent inference requests. The resulting incorrect answers may be <a href="https://arxiv.org/abs/2611.22243">indistinguishable from ordinary model errors</a>.</p>
+<p>For both software- and hardware-driven failures, corruption can propagate into newly generated KV-cache entries. By the time it is discovered, much of the subsequently generated cache may need to be reconstructed. If the failure remains undetected, an application processing intelligence assessments, medical records, or proprietary engineering data may correctly enforce access restrictions and information-handling policies while a defect in the underlying inference infrastructure compromises the integrity or confidentiality of the information being processed.</p>
+<p>In agentic systems, these failures can propagate to decisions, persistent outputs, and real-world actions, making recovery expensive or even impossible if irreversible damage has already occurred.</p>
+<h2>Protecting computational state</h2>
+<p>The need to protect computational state isn’t new. The scale and extensive reuse of KV caches make this problem increasingly important. Applying traditional integrity protection principles to cached computation requires addressing three classes of failures:</p>
+<figure><img alt="" height="597" loading="lazy" src="fig-1.webp" width="1600"/></figure>
+<h2>The cost of integrity verification</h2>
+<p>The overhead of some of these controls can be relatively small. In the example below, using an eight-byte checksum for every 64 KiB of cached data increases storage requirements by approximately 0.01%.</p>
+<figure><img alt="" height="326" loading="lazy" src="fig-2.webp" width="1216"/></figure>
+<p>Separate verification scan competes with inference for memory bandwidth. Incorporating integrity checks into existing computation and data transfer operations can substantially reduce this overhead.</p>
+<h2>An architectural requirement</h2>
+<p>Many parts of the solution already exist in commercial hardware and inference frameworks. Recent developments in <a href="https://www.anthropic.com/research/provable-inference">computational verification</a>, <a href="https://haoailab.com/blogs/verifiable-llm-infra/">formally verified inference infrastructure</a>, <a href="https://blogs.oracle.com/cloud-infrastructure/sovereign-ai-inference-chain-of-custody">sovereign AI infrastructure</a>, and <a href="https://datatracker.ietf.org/doc/draft-das-inference-state-transfer-manifest/">KV-cache interoperability protocols</a> address different aspects of the problem.</p>
+<p>I have yet to see a publicly demonstrated implementation that addresses all three integrity requirements across computing, networking, and storage systems at a cost that makes continuous verification practical.</p>
+<p>For critical AI workloads, establishing common and verifiable integrity guarantees for KV caches should become an area of joint research and development across the AI infrastructure ecosystem.</p>
+<hr/>
+<p>For more of my writing, follow me on LinkedIn and subscribe to my newsletter <em>Beyond AI’s Jagged Frontier</em>, or visit the archive of previous posts on <a href="http://yakovshkolnikov.com">yakovshkolnikov.com</a></p>
+</div>
+<footer class="article-foot">
+<p class="meta">This copy is archived from <a href="https://www.linkedin.com/pulse/computation-storage-integrity-ai-infrastructure-yakov-shkolnikov-3euwe/" class="ext" rel="noopener">LinkedIn</a>, where the original remains the published version.</p>
+<nav class="pager" aria-label="More writing"><a href="/writing/new-y2k-already-past-midnight/"><small>Previous</small>The New Y2K: It Is Already Past Midnight</a><a class="next" href="/writing/moving-ai-out-its-infancy/"><small>Next</small>Moving AI Out of Its Infancy</a></nav>
+</footer>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>&copy; 2026 Yakov Shkolnikov<span class="sep">·</span>Updated December 8, 2026</span>
+<nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/yakov-shkolnikov/" rel="noopener">LinkedIn</a><a href="https://www.linkedin.com/newsletters/beyond-ai-s-jagged-frontier-7525955150436466690/" rel="noopener">LinkedIn Newsletter</a><a href="https://github.com/yshk-mxim" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=zTtAbu4AAAAJ&amp;hl=en" rel="noopener">Google Scholar</a><a href="https://theincompleteguidetoai.substack.com" rel="noopener">Substack</a><a href="/employment_july_2026.html">Employment Calculator</a><a href="/feed.xml">RSS</a></nav>
+</div></footer>
+<script>
+(function(){
+  var b=document.querySelector('.theme-toggle'), root=document.documentElement;
+  var sys=window.matchMedia('(prefers-color-scheme: dark)');
+  function cur(){return root.dataset.theme||(sys.matches?'dark':'light');}
+  function label(){
+    var next=cur()==='dark'?'Light':'Dark';
+    b.innerHTML=(next==='Dark'
+      ?'<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M6 1a7 7 0 1 0 9 9A6 6 0 0 1 6 1z"/></svg>'
+      :'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 .8v2M8 13.2v2M.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M2.9 13.1l1.4-1.4M11.7 4.3l1.4-1.4"/></g></svg>')+next;
+    b.setAttribute('aria-label','Switch to '+next.toLowerCase()+' theme');
+  }
+  b.hidden=false; label();
+  b.addEventListener('click',function(){
+    var t=cur()==='dark'?'light':'dark'; root.dataset.theme=t;
+    try{localStorage.setItem('theme',t);}catch(e){}
+    label();
+  });
+  sys.addEventListener('change',label);
+})();
+</script>
+</body>
+</html>
