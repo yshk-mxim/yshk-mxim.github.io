@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching an Old Dog New Tricks: Learning for the Fun of It in the Age of AI · Yakov Shkolnikov</title>
+<meta name="description" content="The year-end post of The Incomplete Guide to AI is about learning for the fun of it. Not everything should be a deadline-driven agentic execution: over a few hours and more than 30 questions, AI helped me explore the mathematics behind cryptography, with no curriculum, no application and no destination.">
+<meta name="author" content="Yakov Shkolnikov">
+<link rel="canonical" href="https://yakovshkolnikov.com/writing/teaching-an-old-dog-new-tricks-learning/">
+<link rel="alternate" type="application/rss+xml" title="Yakov Shkolnikov: Writing" href="/feed.xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#7f1d1d">
+<meta property="og:site_name" content="Yakov Shkolnikov">
+<meta property="og:title" content="Teaching an Old Dog New Tricks: Learning for the Fun of It in the Age of AI">
+<meta property="og:description" content="The year-end post of The Incomplete Guide to AI is about learning for the fun of it. Not everything should be a deadline-driven agentic execution: over a few hours and more than 30 questions, AI helped me explore the mathematics behind cryptography, with no curriculum, no application and no destination.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yakovshkolnikov.com/writing/teaching-an-old-dog-new-tricks-learning/">
+<meta property="og:image" content="https://yakovshkolnikov.com/writing/teaching-an-old-dog-new-tricks-learning/cover-og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Teaching an Old Dog New Tricks: Learning for the Fun of It in the Age of AI">
+<meta name="twitter:image" content="https://yakovshkolnikov.com/writing/teaching-an-old-dog-new-tricks-learning/cover-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/source-serif-4-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Teaching an Old Dog New Tricks: Learning for the Fun of It in the Age of AI", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Yakov Shkolnikov", "url": "https://yakovshkolnikov.com"}, "description": "The year-end post of The Incomplete Guide to AI is about learning for the fun of it. Not everything should be a deadline-driven agentic execution: over a few hours and more than 30 questions, AI helped me explore the mathematics behind cryptography, with no curriculum, no application and no destination", "url": "https://yakovshkolnikov.com/writing/teaching-an-old-dog-new-tricks-learning/", "isBasedOn": "https://theincompleteguidetoai.substack.com/p/teaching-an-old-dog-new-tricks-learning/", "image": "https://yakovshkolnikov.com/writing/teaching-an-old-dog-new-tricks-learning/cover-og.jpg"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="site-name" href="/">Yakov Shkolnikov</a>
+<div class="header-right">
+<nav class="site-nav" aria-label="Main"><a href="/">Home</a><a href="/research/">Research</a><a href="/writing/" aria-current="page">Writing</a><a href="/projects/">Projects</a><a href="/lab/">Lab</a><a href="/about/">About</a></nav>
+<button class="theme-toggle" type="button" hidden aria-label="Switch colour theme"></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<header class="article-head">
+<a class="crumb" href="/writing/">&larr; Writing</a>
+<h1>Teaching an Old Dog New Tricks: Learning for the Fun of It in the Age of AI</h1>
+<div class="meta"><time datetime="2026-12-18">December 18, 2026</time><span class="sep">·</span>3 min read<span class="sep">·</span>Using AI Well</div>
+<p class="origin">Originally published on The Incomplete Guide to AI. <a href="https://theincompleteguidetoai.substack.com/p/teaching-an-old-dog-new-tricks-learning/" class="ext" rel="noopener">Read the original</a></p>
+</header>
+<figure class="cover"><img src="cover.webp" alt="" width="1456" height="819" style="view-transition-name: hero-teaching-an-old-dog-new-tricks-learning"></figure>
+<div class="article-body">
+<blockquote>“Nasce per quello, a guisa di rampollo, a piè del vero il dubbio.” “Doubt springs like a shoot from the root of truth.” Paradiso, Canto IV</blockquote>
+<p>While AI has been blamed for a drop in critical thinking and for thought-free generation of content, the reality is that this problem started long before the release of ChatGPT. Depending on the generation, it has been blamed on social media, TV, and before that radio, newspapers, and, I assume, around the time of Gutenberg, books themselves.</p>
+<p>Every technology comes with beneficial and detrimental uses, and the focus on the productivity impacts of AI or on AI slop has largely ignored that, when used correctly, AI is a rather good engine for active learning.</p>
+<p><strong>A personal example</strong></p>
+<p>Over the last few weeks, a large amount of coverage has been dedicated to the potential of AI to break encryption, one of the main technologies the modern world relies on for the protection of information and systems.</p>
+<p>The coverage in the news media has been less than helpful, ranging from predicting the end of the Internet as we know it to dismissing it as a way to pump up Anthropic’s valuation. Even technical publications for a general audience, such as <a href="https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/">MIT Technology Review</a>, have presented misleading information, such as describing current integer factorization algorithms as taking “exponential time.”</p>
+<p>You’d hope that news coverage would actually teach the audience something more relevant: What is the actual problem that AI threatens to solve, and why does encryption work the way it does?</p>
+<p>Back in college, as well as in my professional career, the practical details of encryption as a technology were well covered. But outside a vague reference to whether P equals NP, the mathematics behind the computational complexity that underlies its security is rarely discussed, with the mathematical foundations often presented as having been established decades ago.</p>
+<p>Obviously, I am unlikely to be the one to overturn the mathematical foundations of cryptography, and I’m too old to win a Fields Medal anyway. But that was not my goal. Not everything should be a deadline-driven agentic execution.</p>
+<p>Over a few hours of intermittent exploration and more than 30 questions and follow-ups, I explored what might get us past each successive roadblock. It became clear just how beautiful the modern mathematics surrounding this topic is. It links everything from how to represent numbers to compression, representation learning, and global and local optimization.</p>
+<p>And there were developments I had missed: even before RSA, one of the main cryptographic algorithms, was proposed, heuristic methods for factoring in subexponential time already existed. I was also surprised by how much research is still going on around these decades-old mathematical problems.</p>
+<p>AI was able to bring in and summarize recent papers from multiple fields, translate their specialized terminology into mathematical formalism I was already familiar with, and help me build a map of how these fields interact.</p>
+<figure><img alt="" height="819" loading="lazy" src="fig-1.webp" width="1456"/></figure>
+<p>Map of the range of the math explored in the ChatGPT session</p>
+<p>Not everything in life needs a predefined curriculum, a practical application, or even a particular destination. AI provides an opportunity to learn that is considerably more fun than watching social media reels.</p>
+<hr/>
+<h2>Experiment</h2>
+<p>Pick a topic that has nothing to do with your work deadlines. Ask AI to explain what the open problems in this topic are and how practitioners are trying to solve them. Instruct AI to explain them in your terms. And then propose new solutions and ask AI to test them and explain to you what works and what doesn’t. And keep trying new approaches.</p>
+<p>Remember at each step to understand the difference between AI’s optimism and skepticism and to exercise your own mental muscles by pushing back against both.</p>
+<hr/>
+<p>For more of my writing, follow me on LinkedIn and subscribe to my newsletter <em><a href="https://www.linkedin.com/newsletters/beyond-ais-jagged-frontier-7525955150436466690/">Beyond AI’s Jagged Frontier</a></em>, or visit the archive of previous posts on <a href="https://yakovshkolnikov.com/">yakovshkolnikov.com</a></p>
+</div>
+<footer class="article-foot">
+<p class="meta">This copy is archived from <a href="https://theincompleteguidetoai.substack.com/p/teaching-an-old-dog-new-tricks-learning/" class="ext" rel="noopener">Substack</a>, where the original remains the published version.</p>
+<nav class="pager" aria-label="More writing"><a href="/writing/when-everyone-selling-shovels-some-must-prospect-gold/"><small>Previous</small>When Everyone Is Selling Shovels, Some Must Prospect for Gold</a><span></span></nav>
+</footer>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>&copy; 2026 Yakov Shkolnikov<span class="sep">·</span>Updated December 18, 2026</span>
+<nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/yakov-shkolnikov/" rel="noopener">LinkedIn</a><a href="https://www.linkedin.com/newsletters/beyond-ai-s-jagged-frontier-7525955150436466690/" rel="noopener">LinkedIn Newsletter</a><a href="https://github.com/yshk-mxim" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=zTtAbu4AAAAJ&amp;hl=en" rel="noopener">Google Scholar</a><a href="https://theincompleteguidetoai.substack.com" rel="noopener">Substack</a><a href="/employment_july_2026.html">Employment Calculator</a><a href="/feed.xml">RSS</a></nav>
+</div></footer>
+<script>
+(function(){
+  var b=document.querySelector('.theme-toggle'), root=document.documentElement;
+  var sys=window.matchMedia('(prefers-color-scheme: dark)');
+  function cur(){return root.dataset.theme||(sys.matches?'dark':'light');}
+  function label(){
+    var next=cur()==='dark'?'Light':'Dark';
+    b.innerHTML=(next==='Dark'
+      ?'<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M6 1a7 7 0 1 0 9 9A6 6 0 0 1 6 1z"/></svg>'
+      :'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 .8v2M8 13.2v2M.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M2.9 13.1l1.4-1.4M11.7 4.3l1.4-1.4"/></g></svg>')+next;
+    b.setAttribute('aria-label','Switch to '+next.toLowerCase()+' theme');
+  }
+  b.hidden=false; label();
+  b.addEventListener('click',function(){
+    var t=cur()==='dark'?'light':'dark'; root.dataset.theme=t;
+    try{localStorage.setItem('theme',t);}catch(e){}
+    label();
+  });
+  sys.addEventListener('change',label);
+})();
+</script>
+</body>
+</html>

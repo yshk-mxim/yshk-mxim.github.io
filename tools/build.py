@@ -602,7 +602,7 @@ def build_articles():
 {body_html}
 </div>
 <footer class="article-foot">
-<p class="meta">This copy is archived from {link(w['source'], 'LinkedIn')}, where the original remains the published version.</p>
+<p class="meta">This copy is archived from {link(w['source'], 'Substack' if 'substack.com' in w['source'] else 'LinkedIn')}, where the original remains the published version.</p>
 {rel}
 {pager}
 </footer>

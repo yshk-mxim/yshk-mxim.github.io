@@ -1,0 +1,43 @@
+<p>Even in the very useful fields of experimental economics and psychology, many intellectually interesting studies face barriers to application in the business world. Businesses require not only performance improvements but also the ability to explain and certify the results of the work.</p>
+
+<p>With AI agents, researchers are now conducting similar experiments using artificial populations. Once again, the issue of reliability may limit the real-world applicability of the results.</p>
+
+<p>A recently published preprint from DeepMind, <a href="https://arxiv.org/abs/2612.07908"><em>AI Agents Can Self-Govern</em></a>, by <a href="https://www.linkedin.com/in/davidepaglieri/">Davide Paglieri</a> and colleagues, is potentially such an example.</p>
+
+<h3>Short summary of the preprint's results</h3>
+
+<p>In this paper, the authors create a group of AI agents that can self-police using a set of predetermined tools and fixed voting rules. Mathematical proofs are initially checked by an imperfect binary verifier before being accepted into a shared library.</p>
+
+<p>Agents can examine previously accepted proofs, identify violations and initiate proposals for retraction or sanctions. Randomly selected juries of agents examine the evidence and vote, with the resulting decisions enforced by conventional software.</p>
+
+<p>The authors demonstrate that, even with a substantial proportion of intentionally sabotaging agents, this organization of agents can successfully remove fraudulent proofs and expel offenders. However, an interesting compensating control had to be introduced in the study. Coordinated adversaries were able to capture the peer-governance mechanism, prompting the introduction of independent juries to restore effective governance.</p>
+
+<h3>Governance perspective</h3>
+
+<p>The experiment is tantalizing in showing how the dynamics of human societies are reflected in the behavior of artificial agents.</p>
+
+<blockquote>But the goal of governance is much more prosaic. It is to improve the chances that the result is correct and to ensure that the resulting decisions can be explained and certified.</blockquote>
+
+<p>For the task described in the paper, I would argue that these objectives can be achieved using classical statistical techniques and simple majority voting rules, replacing the AI-based social governance mechanisms while preserving the full capabilities of LLM-based verification.</p>
+
+<p>Below, I show the two alternatives side by side: the baseline peer-governance architecture presented in the paper and an alternative based on conventional engineering and statistical assurance.</p>
+
+<figure><img alt="Artifact verification architectures: DeepMind’s baseline peer governance (left) and architecturally assured governance (right). Yellow: LLM operations. Blue: conventional software. Gray: common input" height="1000" loading="lazy" src="fig-1.webp" width="1421"/><figcaption>Artifact verification architectures: DeepMind’s baseline peer governance (left) and architecturally assured governance (right). Yellow: LLM operations. Blue: conventional software. Gray: common input</figcaption></figure>
+
+<p>With a bit of math (<a href="https://doi.org/10.2307/2348873">Condorcet's Jury Theorem, 1785, as analyzed by Boland, 1989</a>, and <a href="https://doi.org/10.1214/aoms/1177730197">Wald and Wolfowitz’s sequential probability ratio test, 1948</a>), we have a mathematical basis for designing a simpler architecture with comparable or potentially better reliability, given comparable LLM-based verification accuracy and appropriate statistical assumptions. The decision process can be explained and audited.</p>
+
+<p>Sequential statistical testing also allows us to accumulate evidence, control both false-positive and false-negative rates, and, under specified statistical assumptions, minimize the expected number of verification steps, potentially reducing costs.</p>
+
+<h3>Architecturally assured AI</h3>
+
+<blockquote>The objective of engineering is to solve problems that matter to people, not to maximize the use of AI. While AI agents operate at machine speed, so does conventional software. There is no inherent advantage in delegating to AI agents functions that conventional software can perform more reliably and efficiently.</blockquote>
+
+<p>In real-world systems, with or without AI agents, simplicity is not merely an economic consideration. It is a foundation for security, reliability and the certifiability of outcomes. At comparable verification accuracy, the more complex architecture needs to demonstrate benefits sufficient to justify its additional security, operational and assurance burdens.</p>
+
+<p>I enjoyed reading the preprint and look forward to more research from the team. But the requirements of real-world systems should give pause to those planning to adopt such architectures in practice.</p>
+
+<p>Like Rube Goldberg machines, elaborate mechanisms for accomplishing simple tasks can be fascinating to study without necessarily being good foundations for business operations.</p>
+
+<hr/>
+
+<p>For more of my research and perspectives on AI, visit <a href="http://yakovshkolnikov.com">yakovshkolnikov.com</a>, subscribe to <em>Beyond AI’s Jagged Frontier</em>, and visit <a href="http://soundnessai.org">soundnessai.org</a> for the latest updates on our work.</p>

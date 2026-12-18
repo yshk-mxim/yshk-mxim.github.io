@@ -1,5 +1,56 @@
 [
   {
+    "slug": "teaching-an-old-dog-new-tricks-learning",
+    "title": "Teaching an Old Dog New Tricks: Learning for the Fun of It in the Age of AI",
+    "date": "2026-12-18",
+    "venue": "The Incomplete Guide to AI",
+    "source": "https://theincompleteguidetoai.substack.com/p/teaching-an-old-dog-new-tricks-learning/",
+    "cover": {
+      "src": "cover.webp",
+      "width": 1456,
+      "height": 819,
+      "alt": ""
+    },
+    "words": 647,
+    "description": "The year-end post of The Incomplete Guide to AI is about learning for the fun of it. Not everything should be a deadline-driven agentic execution: over a few hours and more than 30 questions, AI helped me explore the mathematics behind cryptography, with no curriculum, no application and no destination",
+    "topic": "Using AI Well",
+    "audience": "business"
+  },
+  {
+    "slug": "when-everyone-selling-shovels-some-must-prospect-gold",
+    "title": "When Everyone Is Selling Shovels, Some Must Prospect for Gold",
+    "date": "2026-12-15",
+    "venue": "LinkedIn",
+    "source": "https://www.linkedin.com/pulse/when-everyone-selling-shovels-some-must-prospect-gold-shkolnikov-bauke/",
+    "cover": {
+      "src": "cover.webp",
+      "width": 1280,
+      "height": 719,
+      "alt": ""
+    },
+    "words": 483,
+    "description": "The trenches of World War I were dug with shovels from some of the same manufacturers that had supplied gold prospectors decades earlier. To the general public, the AI landscape increasingly looks more like trench warfare than prospecting, and people will pick up these tools reluctantly unless they can be used to find gold",
+    "topic": "Work & Economics",
+    "audience": "business"
+  },
+  {
+    "slug": "avoiding-rube-goldberg-machines-ai-governance",
+    "title": "Avoiding Rube Goldberg Machines in AI Governance",
+    "date": "2026-12-14",
+    "venue": "LinkedIn",
+    "source": "https://www.linkedin.com/pulse/avoiding-rube-goldberg-machines-ai-governance-yakov-shkolnikov-asqwc/",
+    "cover": {
+      "src": "cover.webp",
+      "width": 1280,
+      "height": 719,
+      "alt": "The objective of AI engineering should be to build better systems, not to maximize the number of functions performed by AI."
+    },
+    "words": 642,
+    "description": "While AI agents operate at machine speed, so does conventional software. In real-world systems, simplicity is a foundation for security, reliability and certifiable outcomes. At comparable verification accuracy, the more complex architecture must demonstrate benefits that justify its additional security, operational and assurance burdens",
+    "topic": "Trust & Safety",
+    "audience": "business"
+  },
+  {
     "slug": "moving-ai-out-its-infancy",
     "title": "Moving AI Out of Its Infancy",
     "date": "2026-12-08",

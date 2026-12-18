@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avoiding Rube Goldberg Machines in AI Governance · Yakov Shkolnikov</title>
+<meta name="description" content="While AI agents operate at machine speed, so does conventional software. In real-world systems, simplicity is a foundation for security, reliability and certifiable outcomes. At comparable verification accuracy, the more complex architecture must demonstrate benefits that justify its additional security, operational and assurance burdens.">
+<meta name="author" content="Yakov Shkolnikov">
+<link rel="canonical" href="https://yakovshkolnikov.com/writing/avoiding-rube-goldberg-machines-ai-governance/">
+<link rel="alternate" type="application/rss+xml" title="Yakov Shkolnikov: Writing" href="/feed.xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#7f1d1d">
+<meta property="og:site_name" content="Yakov Shkolnikov">
+<meta property="og:title" content="Avoiding Rube Goldberg Machines in AI Governance">
+<meta property="og:description" content="While AI agents operate at machine speed, so does conventional software. In real-world systems, simplicity is a foundation for security, reliability and certifiable outcomes. At comparable verification accuracy, the more complex architecture must demonstrate benefits that justify its additional security, operational and assurance burdens.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yakovshkolnikov.com/writing/avoiding-rube-goldberg-machines-ai-governance/">
+<meta property="og:image" content="https://yakovshkolnikov.com/writing/avoiding-rube-goldberg-machines-ai-governance/cover-og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The objective of AI engineering should be to build better systems, not to maximize the number of functions performed by AI.">
+<meta name="twitter:image" content="https://yakovshkolnikov.com/writing/avoiding-rube-goldberg-machines-ai-governance/cover-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/source-serif-4-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Avoiding Rube Goldberg Machines in AI Governance", "datePublished": "2026-12-14", "author": {"@type": "Person", "name": "Yakov Shkolnikov", "url": "https://yakovshkolnikov.com"}, "description": "While AI agents operate at machine speed, so does conventional software. In real-world systems, simplicity is a foundation for security, reliability and certifiable outcomes. At comparable verification accuracy, the more complex architecture must demonstrate benefits that justify its additional security, operational and assurance burdens", "url": "https://yakovshkolnikov.com/writing/avoiding-rube-goldberg-machines-ai-governance/", "isBasedOn": "https://www.linkedin.com/pulse/avoiding-rube-goldberg-machines-ai-governance-yakov-shkolnikov-asqwc/", "image": "https://yakovshkolnikov.com/writing/avoiding-rube-goldberg-machines-ai-governance/cover-og.jpg"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="site-name" href="/">Yakov Shkolnikov</a>
+<div class="header-right">
+<nav class="site-nav" aria-label="Main"><a href="/">Home</a><a href="/research/">Research</a><a href="/writing/" aria-current="page">Writing</a><a href="/projects/">Projects</a><a href="/lab/">Lab</a><a href="/about/">About</a></nav>
+<button class="theme-toggle" type="button" hidden aria-label="Switch colour theme"></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<article>
+<header class="article-head">
+<a class="crumb" href="/writing/">&larr; Writing</a>
+<h1>Avoiding Rube Goldberg Machines in AI Governance</h1>
+<div class="meta"><time datetime="2026-12-14">December 14, 2026</time><span class="sep">·</span>3 min read<span class="sep">·</span>Trust &amp; Safety</div>
+<p class="origin">Originally published on LinkedIn. <a href="https://www.linkedin.com/pulse/avoiding-rube-goldberg-machines-ai-governance-yakov-shkolnikov-asqwc/" class="ext" rel="noopener">Read the original</a></p>
+</header>
+<figure class="cover"><img src="cover.webp" alt="The objective of AI engineering should be to build better systems, not to maximize the number of functions performed by AI." width="1280" height="719" style="view-transition-name: hero-avoiding-rube-goldberg-machines-ai-governance"><figcaption>The objective of AI engineering should be to build better systems, not to maximize the number of functions performed by AI.</figcaption></figure>
+<div class="article-body">
+<p>Even in the very useful fields of experimental economics and psychology, many intellectually interesting studies face barriers to application in the business world. Businesses require not only performance improvements but also the ability to explain and certify the results of the work.</p>
+<p>With AI agents, researchers are now conducting similar experiments using artificial populations. Once again, the issue of reliability may limit the real-world applicability of the results.</p>
+<p>A recently published preprint from DeepMind, <a href="https://arxiv.org/abs/2612.07908"><em>AI Agents Can Self-Govern</em></a>, by <a href="https://www.linkedin.com/in/davidepaglieri/">Davide Paglieri</a> and colleagues, is potentially such an example.</p>
+<h2>Short summary of the preprint's results</h2>
+<p>In this paper, the authors create a group of AI agents that can self-police using a set of predetermined tools and fixed voting rules. Mathematical proofs are initially checked by an imperfect binary verifier before being accepted into a shared library.</p>
+<p>Agents can examine previously accepted proofs, identify violations and initiate proposals for retraction or sanctions. Randomly selected juries of agents examine the evidence and vote, with the resulting decisions enforced by conventional software.</p>
+<p>The authors demonstrate that, even with a substantial proportion of intentionally sabotaging agents, this organization of agents can successfully remove fraudulent proofs and expel offenders. However, an interesting compensating control had to be introduced in the study. Coordinated adversaries were able to capture the peer-governance mechanism, prompting the introduction of independent juries to restore effective governance.</p>
+<h2>Governance perspective</h2>
+<p>The experiment is tantalizing in showing how the dynamics of human societies are reflected in the behavior of artificial agents.</p>
+<blockquote>But the goal of governance is much more prosaic. It is to improve the chances that the result is correct and to ensure that the resulting decisions can be explained and certified.</blockquote>
+<p>For the task described in the paper, I would argue that these objectives can be achieved using classical statistical techniques and simple majority voting rules, replacing the AI-based social governance mechanisms while preserving the full capabilities of LLM-based verification.</p>
+<p>Below, I show the two alternatives side by side: the baseline peer-governance architecture presented in the paper and an alternative based on conventional engineering and statistical assurance.</p>
+<figure><img alt="Artifact verification architectures: DeepMind’s baseline peer governance (left) and architecturally assured governance (right). Yellow: LLM operations. Blue: conventional software. Gray: common input" height="1000" loading="lazy" src="fig-1.webp" width="1421"/><figcaption>Artifact verification architectures: DeepMind’s baseline peer governance (left) and architecturally assured governance (right). Yellow: LLM operations. Blue: conventional software. Gray: common input</figcaption></figure>
+<p>With a bit of math (<a href="https://doi.org/10.2307/2348873">Condorcet's Jury Theorem, 1785, as analyzed by Boland, 1989</a>, and <a href="https://doi.org/10.1214/aoms/1177730197">Wald and Wolfowitz’s sequential probability ratio test, 1948</a>), we have a mathematical basis for designing a simpler architecture with comparable or potentially better reliability, given comparable LLM-based verification accuracy and appropriate statistical assumptions. The decision process can be explained and audited.</p>
+<p>Sequential statistical testing also allows us to accumulate evidence, control both false-positive and false-negative rates, and, under specified statistical assumptions, minimize the expected number of verification steps, potentially reducing costs.</p>
+<h2>Architecturally assured AI</h2>
+<blockquote>The objective of engineering is to solve problems that matter to people, not to maximize the use of AI. While AI agents operate at machine speed, so does conventional software. There is no inherent advantage in delegating to AI agents functions that conventional software can perform more reliably and efficiently.</blockquote>
+<p>In real-world systems, with or without AI agents, simplicity is not merely an economic consideration. It is a foundation for security, reliability and the certifiability of outcomes. At comparable verification accuracy, the more complex architecture needs to demonstrate benefits sufficient to justify its additional security, operational and assurance burdens.</p>
+<p>I enjoyed reading the preprint and look forward to more research from the team. But the requirements of real-world systems should give pause to those planning to adopt such architectures in practice.</p>
+<p>Like Rube Goldberg machines, elaborate mechanisms for accomplishing simple tasks can be fascinating to study without necessarily being good foundations for business operations.</p>
+<hr/>
+<p>For more of my research and perspectives on AI, visit <a href="http://yakovshkolnikov.com">yakovshkolnikov.com</a>, subscribe to <em>Beyond AI’s Jagged Frontier</em>, and visit <a href="http://soundnessai.org">soundnessai.org</a> for the latest updates on our work.</p>
+</div>
+<footer class="article-foot">
+<p class="meta">This copy is archived from <a href="https://www.linkedin.com/pulse/avoiding-rube-goldberg-machines-ai-governance-yakov-shkolnikov-asqwc/" class="ext" rel="noopener">LinkedIn</a>, where the original remains the published version.</p>
+<nav class="pager" aria-label="More writing"><a href="/writing/moving-ai-out-its-infancy/"><small>Previous</small>Moving AI Out of Its Infancy</a><a class="next" href="/writing/when-everyone-selling-shovels-some-must-prospect-gold/"><small>Next</small>When Everyone Is Selling Shovels, Some Must Prospect for Gold</a></nav>
+</footer>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>&copy; 2026 Yakov Shkolnikov<span class="sep">·</span>Updated December 18, 2026</span>
+<nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/yakov-shkolnikov/" rel="noopener">LinkedIn</a><a href="https://www.linkedin.com/newsletters/beyond-ai-s-jagged-frontier-7525955150436466690/" rel="noopener">LinkedIn Newsletter</a><a href="https://github.com/yshk-mxim" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=zTtAbu4AAAAJ&amp;hl=en" rel="noopener">Google Scholar</a><a href="https://theincompleteguidetoai.substack.com" rel="noopener">Substack</a><a href="/employment_july_2026.html">Employment Calculator</a><a href="/feed.xml">RSS</a></nav>
+</div></footer>
+<script>
+(function(){
+  var b=document.querySelector('.theme-toggle'), root=document.documentElement;
+  var sys=window.matchMedia('(prefers-color-scheme: dark)');
+  function cur(){return root.dataset.theme||(sys.matches?'dark':'light');}
+  function label(){
+    var next=cur()==='dark'?'Light':'Dark';
+    b.innerHTML=(next==='Dark'
+      ?'<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M6 1a7 7 0 1 0 9 9A6 6 0 0 1 6 1z"/></svg>'
+      :'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 .8v2M8 13.2v2M.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M2.9 13.1l1.4-1.4M11.7 4.3l1.4-1.4"/></g></svg>')+next;
+    b.setAttribute('aria-label','Switch to '+next.toLowerCase()+' theme');
+  }
+  b.hidden=false; label();
+  b.addEventListener('click',function(){
+    var t=cur()==='dark'?'light':'dark'; root.dataset.theme=t;
+    try{localStorage.setItem('theme',t);}catch(e){}
+    label();
+  });
+  sys.addEventListener('change',label);
+})();
+</script>
+</body>
+</html>
