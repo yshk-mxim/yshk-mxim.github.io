@@ -302,7 +302,7 @@ def jsonld(obj):
 
 def writing_meta(w, short=True):
     bits = [f'<time datetime="{w["date"]}">{fmt_date(w["date"], short)}</time>']
-    bits.append(e(w["venue"]) if not is_local(w) else "LinkedIn")
+    bits.append(e(w["venue"].removesuffix(" post").removesuffix(" (guest)")))
     if w.get("words") and is_local(w):
         bits.append(reading_time(w["words"]))
     return '<span class="sep">·</span>'.join(bits)
