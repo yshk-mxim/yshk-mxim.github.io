@@ -1,0 +1,13 @@
+<p>At the [un]prompted II conference in October, Kevin Donovan of CISA discussed the importance of making AI-generated software secure by default:</p>
+
+<blockquote>“We should make it so that the output of these models is secure code by default instead of us fixing the same mistake after the fact over and over again.”</blockquote>
+
+<p>Given the alarming cybersecurity developments this month, I think this observation deserves particular attention. My recent experience with a newly released frontier AI model illustrates why.</p>
+
+<p>Despite explicit instructions to use only standard cryptographic protocols and established cryptographic libraries, the model designed and implemented a custom cryptographic protocol and its associated ceremony, claiming compliance with NIST standards. However, when asked to review its own work for compliance and security gaps, it refused for safety reasons.</p>
+
+<p>A subsequent adversarial review using an earlier model identified security vulnerabilities in the proposed design and gaps in the claimed NIST compliance.</p>
+
+<p>It is one thing for AI to make mistakes. It is another to shift the burden of identifying and correcting security issues introduced by AI back onto humans or less capable models in the name of safety.</p>
+
+<p>Secure by Design in the age of AI should include the ability of AI models to review the security-critical code they generate.</p>

@@ -1,5 +1,22 @@
 [
   {
+    "slug": "when-ai-safety-makes-software-less-safe",
+    "title": "When AI Safety Makes Software Less Safe",
+    "date": "2026-12-21",
+    "venue": "LinkedIn post",
+    "source": "https://www.linkedin.com/feed/update/urn:li:activity:7540957631591456768/",
+    "cover": {
+      "src": "cover.webp",
+      "width": 1209,
+      "height": 1536,
+      "alt": "Satire on False Perspective, after William Hogarth. Wellcome Collection, CC BY 4.0"
+    },
+    "words": 207,
+    "description": "A newly released frontier AI model built a custom cryptographic protocol despite instructions to use only standard ones, then refused to review its own work for safety reasons. Secure by Design in the age of AI should include the ability of AI models to review the security-critical code they generate",
+    "topic": "Trust & Safety",
+    "audience": "business"
+  },
+  {
     "slug": "teaching-an-old-dog-new-tricks-learning",
     "title": "Teaching an Old Dog New Tricks: Learning for the Fun of It in the Age of AI",
     "date": "2026-12-18",
